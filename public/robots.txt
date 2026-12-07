@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://survive.trendtopichub.com/sitemap.xml

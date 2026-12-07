@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 400;
+        src: url("/fonts/Pretendard-Regular.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 700;
+        src: url("/fonts/Pretendard-Bold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 900;
+        src: url("/fonts/Pretendard-Black.woff2") format("woff2");
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        font-family: "Pretendard", sans-serif;
+        background: #06100c;
+        color: #f1f7ef;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 56px;
+        padding: 0 72px;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(90px);
+      }
+      .g1 {
+        width: 620px;
+        height: 420px;
+        background: rgba(200, 255, 77, 0.22);
+        left: -180px;
+        top: -150px;
+      }
+      .g2 {
+        width: 640px;
+        height: 460px;
+        background: rgba(78, 232, 196, 0.18);
+        right: -200px;
+        bottom: -180px;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(200, 255, 77, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(200, 255, 77, 0.06) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(circle at 50% 40%, black, transparent 80%);
+      }
+      .left {
+        position: relative;
+        width: 640px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 900;
+        color: rgba(241, 247, 239, 0.92);
+        letter-spacing: 0.02em;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        background: linear-gradient(135deg, #c8ff4d, #4ee8c4);
+        color: #06100c;
+        font-weight: 900;
+      }
+      .brand span {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: rgba(156, 175, 159, 0.85);
+        letter-spacing: 0.14em;
+        margin-top: 3px;
+      }
+      h1 {
+        margin-top: 26px;
+        font-size: 62px;
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+        font-weight: 900;
+      }
+      h1 em {
+        font-style: normal;
+        position: relative;
+        z-index: 1;
+      }
+      h1 em::after {
+        content: "";
+        position: absolute;
+        left: -2px;
+        right: -2px;
+        bottom: 6px;
+        height: 16px;
+        background: rgba(200, 255, 77, 0.28);
+        z-index: -1;
+      }
+      p.sub {
+        margin-top: 20px;
+        font-size: 20px;
+        line-height: 1.55;
+        color: rgba(200, 214, 202, 0.82);
+        width: 560px;
+        font-weight: 400;
+      }
+      .pills {
+        margin-top: 26px;
+        display: flex;
+        gap: 10px;
+      }
+      .pill {
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 999px;
+        padding: 9px 16px;
+        font-size: 14px;
+        font-weight: 700;
+        color: rgba(241, 247, 239, 0.75);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .pill.lime {
+        border-color: rgba(200, 255, 77, 0.36);
+        color: #c8ff4d;
+        background: rgba(200, 255, 77, 0.09);
+      }
+      .url {
+        margin-top: 34px;
+        font-size: 16px;
+        font-weight: 900;
+        color: #c8ff4d;
+        letter-spacing: 0.01em;
+      }
+      .card {
+        position: relative;
+        width: 372px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+        padding: 28px;
+        box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
+      }
+      .card-label {
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        color: rgba(156, 175, 159, 0.85);
+      }
+      .grade-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-top: 4px;
+      }
+      .grade {
+        font-size: 132px;
+        font-weight: 900;
+        line-height: 0.92;
+        color: #ffb648;
+        text-shadow: 0 0 46px rgba(255, 182, 72, 0.4);
+        letter-spacing: -0.06em;
+      }
+      .badge {
+        margin-top: 22px;
+        border: 1px solid rgba(255, 182, 72, 0.4);
+        background: rgba(255, 182, 72, 0.1);
+        color: #ffb648;
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 12.5px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .survive {
+        margin-top: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: rgba(241, 247, 239, 0.55);
+        margin-left: 4px;
+      }
+      .quote {
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: rgba(241, 247, 239, 0.78);
+        font-weight: 700;
+      }
+      .stats {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .stat {
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 14px;
+        padding: 10px 11px;
+      }
+      .stat b {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: rgba(156, 175, 159, 0.9);
+      }
+      .stat strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 24px;
+        font-weight: 900;
+      }
+      .bar-wrap {
+        margin-top: 18px;
+      }
+      .bar-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: rgba(156, 175, 159, 0.9);
+        margin-bottom: 6px;
+      }
+      .bar {
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+      }
+      .foot {
+        margin-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: rgba(156, 175, 159, 0.6);
+        font-weight: 700;
+      }
+      .foot b {
+        color: #c8ff4d;
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="grid"></div>
+
+    <div class="left">
+      <div class="brand">
+        <div class="logo">💼</div>
+        <div>
+          AI 생존각
+          <span>AI SURVIVE 2030</span>
+        </div>
+      </div>
+      <h1>2030년,<br />내 직업, <em>살아남을까?</em></h1>
+      <p class="sub">
+        직무·연차·저축 몇 개만 고르면 AI 대체 압력과 생존 등급, 4년 뒤 자산까지 30초 만에 계산합니다.
+      </p>
+      <div class="pills">
+        <div class="pill lime">30초 무료 진단</div>
+        <div class="pill">한국은행·WEF·맥킨지 기반</div>
+        <div class="pill">서버 저장 0</div>
+      </div>
+      <div class="url">survive.trendtopichub.com</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">AI 시대 생존 등급</div>
+      <div class="grade-row">
+        <div class="grade">B</div>
+        <div>
+          <div class="badge">반반 승부</div>
+          <div class="survive">생존지수 52 / 100</div>
+        </div>
+      </div>
+      <div class="quote">“앞으로 12개월의 선택이 2030 계급을 가릅니다.”</div>
+      <div class="stats">
+        <div class="stat">
+          <b>대체 압력</b>
+          <strong style="color: #ffb648">68</strong>
+        </div>
+        <div class="stat">
+          <b>방어력</b>
+          <strong style="color: #c8ff4d">65</strong>
+        </div>
+        <div class="stat">
+          <b>대체율</b>
+          <strong style="color: #ff6a55">25%</strong>
+        </div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-row"><span>AI 대체 압력</span><span>68</span></div>
+        <div class="bar"><i style="width: 68%; background: #ffb648"></i></div>
+        <div class="bar-row"><span>방어력</span><span>65</span></div>
+        <div class="bar"><i style="width: 65%; background: #c8ff4d"></i></div>
+      </div>
+      <div class="foot">
+        <span>7년차 개발자 · 반복 50%</span>
+        <b>B</b>
+      </div>
+    </div>
+  </body>
+</html>
