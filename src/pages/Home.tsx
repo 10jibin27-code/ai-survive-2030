@@ -147,6 +147,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* AD — mid */}
+      <section className="px-5 pt-2">
+        <div className="mx-auto w-full max-w-[1080px]">
+          <AdSlot />
+        </div>
+      </section>
+
       {/* HOW */}
       <section className="px-5 py-10">
         <div className="mx-auto w-full max-w-[1080px]">

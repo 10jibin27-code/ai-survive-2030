@@ -6,7 +6,8 @@ export const SITE_TAGLINE = '2030 내 직무·자산 생존 시뮬레이터'
 export const CONTACT_EMAIL = '10jibin27@gmail.com'
 export const BASE_YEAR = 2026
 export const END_YEAR = 2030
-export const ADSENSE_SLOT = '1577792542'
+/** 애드센스 광고 단위 `survive-feed` (2026-12-15 생성). */
+export const ADSENSE_SLOT = '5711512048'
 
 /** 물가상승률 (한국은행 물가안정목표 2%) */
 export const INFLATION = 0.02
